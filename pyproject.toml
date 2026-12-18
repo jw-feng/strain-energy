@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "strain_energy"
+version = "0.1.0"
+description = "Conformational strain-energy analysis of 3D molecule poses (RDKit / OpenFF / AIMNet2 / GFN2-xTB backends)"
+requires-python = ">=3.10"
+# Runtime deps (rdkit, and optionally openff-toolkit / openmm / nagl / aimnet / ase / torch)
+# are provided by the `sdf_tools` conda env rather than pinned here.
+dependencies = []
+
+[project.scripts]
+strain-energy = "strain_energy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

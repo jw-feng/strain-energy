@@ -1,0 +1,45 @@
+# Conda environment for strain_energy (mirrors the `sdf_tools` dev env).
+#
+#   conda env create -f environment.yml
+#   conda activate strain_energy
+#   pip install -e .
+#
+# Notes:
+#  * pytorch from conda-forge selects a CPU build by default. On a CUDA node,
+#    install a matching GPU build instead (e.g. add `pytorch-gpu` / the cuda
+#    variant, or follow pytorch.org for your CUDA version) so AIMNet2 can use it.
+#  * `aimnet` (AIMNet2) is pip-only; if it does not resolve on PyPI, install
+#    from source: pip install git+https://github.com/isayevlab/AIMNet2.git
+#  * AIMNet2 model weights download from Google Cloud Storage on first use.
+name: strain_energy
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - setuptools>=64
+  # --- core (always required) ---
+  - rdkit=2026.03.3
+  - numpy
+  - scipy
+  # --- OpenFF backend ---
+  - openff-toolkit=0.18.1
+  - openff-interchange=0.5.3
+  - openff-forcefields=2026.01.0
+  - openff-nagl=0.5.5
+  - openff-nagl-models=2025.9.0
+  - openmm=8.5.2
+  # --- AIMNet2 backend ---
+  - pytorch=2.8.0
+  # --- GFN2-xTB/ALPB backend (hybrid: in-process tblite for restrained/
+  #     fixed-atom ladder rungs, native ANCopt via the xtb CLI for free
+  #     minimization; see docs/GFN2_xTB_ALPB_Backend.md. NB: xtb-python's
+  #     ASE calc supports only GBSA, not ALPB -- tblite-python does expose
+  #     ALPB, hence tblite for the in-process path.) ---
+  - xtb=6.7.1
+  - tblite-python=0.6.0
+  # --- tests ---
+  - pytest
+  - pip:
+      - ase==3.28.0
+      - aimnet==0.2.0
